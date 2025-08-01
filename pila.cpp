@@ -7,16 +7,11 @@ struct Ticket {
     int prioridad; // 3 = Alta, 2 = Media, 1 = Baja
     Ticket* siguiente;
 
-    Ticket(int id, string desc, int prioridad) {
-        this->id = id;
-        this->descripcion = desc;
-        this->prioridad = prioridad;
-        this->siguiente = nullptr;
-    }
+    Ticket(int id, string desc, int prioridad) : id(id), descripcion(desc), prioridad(prioridad), siguiente(nullptr) {}
 
     void mostrar() {
         cout << "Ticket ID: " << id << ", Prioridad: ";
-        if (prioridad == 3) cout << "Alta";
+        if (prioridad == 1) cout << "Alta";
         else if (prioridad == 2) cout << "Media";
         else cout << "Baja";
         cout << ", Descripcion: " << descripcion << endl;
@@ -28,13 +23,9 @@ private:
     Ticket* cabeza;
 
 public:
-    SistemaSoporte() {
-        cabeza = nullptr;
-    }
+    SistemaSoporte() : cabeza(nullptr) {}
 
-    bool estaVacio() {
-        return cabeza == nullptr;
-    }
+    inline bool estaVacio() { return cabeza == nullptr; }
 
     void agregarTicket(int id, string desc, int prioridad) {
         Ticket* nuevo = new Ticket(id, desc, prioridad);
@@ -90,8 +81,7 @@ int main() {
         cout << "1. Agregar nuevo ticket\n";
         cout << "2. Ver siguiente ticket\n";
         cout << "3. Atender siguiente ticket\n";
-        cout << "4. Mostrar todos los tickets\n";
-        cout << "5. Salir\n";
+        cout << "4. Salir\n";
         cout << "Seleccione una opción: ";
         cin >> opcion;
 
@@ -115,11 +105,7 @@ int main() {
                 break;
             case 4:
                 cout << "Saliendo del sistema.\n";
-                break;
-            default:
-                cout << "Opción no válida.\n";
         }
-
     } while (opcion != 5);
 
     return 0;
